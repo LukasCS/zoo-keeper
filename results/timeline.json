@@ -1,0 +1,354 @@
+[
+ {
+  "week": 0,
+  "event": "first champion",
+  "version": 1,
+  "holdout": {
+   "accuracy": 0.7187,
+   "auc": 0.7748
+  }
+ },
+ {
+  "week": 1,
+  "champion": 1,
+  "challenger": null,
+  "players": 3000,
+  "canary_players": 0,
+  "champion_live_accuracy": 0.7333,
+  "served_accuracy": 0.7333,
+  "drift_alarm": false,
+  "drift_reasons": [],
+  "max_psi": 0.0133,
+  "trained_on_weeks": [
+   0,
+   1
+  ],
+  "candidate_holdout_accuracy": 0.724,
+  "champion_holdout_accuracy": 0.72,
+  "gate_passed": true,
+  "new_challenger": 2
+ },
+ {
+  "week": 2,
+  "champion": 1,
+  "challenger": 2,
+  "players": 3000,
+  "canary_players": 279,
+  "champion_live_accuracy": 0.7302,
+  "served_accuracy": 0.7303,
+  "canary_accuracy": 0.7312,
+  "champion_accuracy_on_canary_players": 0.7276,
+  "canary_test": {
+   "champion_right_canary_wrong": 2,
+   "canary_right_champion_wrong": 3,
+   "p_value": 0.8125,
+   "rollback": false
+  },
+  "decision": "promoted v2",
+  "drift_alarm": false,
+  "drift_reasons": [],
+  "max_psi": 0.0164,
+  "trained_on_weeks": [
+   1,
+   2
+  ],
+  "candidate_holdout_accuracy": 0.7153,
+  "champion_holdout_accuracy": 0.7173,
+  "gate_passed": true,
+  "new_challenger": 3
+ },
+ {
+  "week": 3,
+  "champion": 2,
+  "challenger": 3,
+  "players": 3000,
+  "canary_players": 310,
+  "champion_live_accuracy": 0.7271,
+  "served_accuracy": 0.7313,
+  "canary_accuracy": 0.7677,
+  "champion_accuracy_on_canary_players": 0.7806,
+  "canary_test": {
+   "champion_right_canary_wrong": 7,
+   "canary_right_champion_wrong": 3,
+   "p_value": 0.17188,
+   "rollback": false
+  },
+  "decision": "promoted v3",
+  "drift_alarm": false,
+  "drift_reasons": [],
+  "max_psi": 0.0089,
+  "trained_on_weeks": [
+   2,
+   3
+  ],
+  "candidate_holdout_accuracy": 0.7307,
+  "champion_holdout_accuracy": 0.728,
+  "gate_passed": true,
+  "new_challenger": 4
+ },
+ {
+  "week": 4,
+  "champion": 3,
+  "challenger": 4,
+  "players": 3000,
+  "canary_players": 282,
+  "champion_live_accuracy": 0.7388,
+  "served_accuracy": 0.7343,
+  "canary_accuracy": 0.6915,
+  "champion_accuracy_on_canary_players": 0.695,
+  "canary_test": {
+   "champion_right_canary_wrong": 2,
+   "canary_right_champion_wrong": 1,
+   "p_value": 0.5,
+   "rollback": false
+  },
+  "decision": "promoted v4",
+  "drift_alarm": false,
+  "drift_reasons": [],
+  "max_psi": 0.0179,
+  "trained_on_weeks": [
+   3,
+   4
+  ],
+  "candidate_holdout_accuracy": 0.7393,
+  "champion_holdout_accuracy": 0.736,
+  "gate_passed": true,
+  "new_challenger": 5
+ },
+ {
+  "week": 5,
+  "champion": 4,
+  "challenger": 5,
+  "players": 3000,
+  "canary_players": 276,
+  "champion_live_accuracy": 0.7419,
+  "served_accuracy": 0.7423,
+  "canary_accuracy": 0.7464,
+  "champion_accuracy_on_canary_players": 0.7464,
+  "canary_test": {
+   "champion_right_canary_wrong": 2,
+   "canary_right_champion_wrong": 2,
+   "p_value": 0.6875,
+   "rollback": false
+  },
+  "decision": "promoted v5",
+  "drift_alarm": false,
+  "drift_reasons": [],
+  "max_psi": 0.0084,
+  "trained_on_weeks": [
+   4,
+   5
+  ],
+  "candidate_holdout_accuracy": 0.7293,
+  "champion_holdout_accuracy": 0.7273,
+  "gate_passed": true,
+  "new_challenger": 6
+ },
+ {
+  "week": 6,
+  "champion": 5,
+  "challenger": 6,
+  "players": 3000,
+  "canary_players": 323,
+  "champion_live_accuracy": 0.7352,
+  "served_accuracy": 0.734,
+  "canary_accuracy": 0.7245,
+  "champion_accuracy_on_canary_players": 0.7368,
+  "canary_test": {
+   "champion_right_canary_wrong": 4,
+   "canary_right_champion_wrong": 0,
+   "p_value": 0.0625,
+   "rollback": false
+  },
+  "decision": "promoted v6",
+  "drift_alarm": false,
+  "drift_reasons": [],
+  "max_psi": 0.0101,
+  "trained_on_weeks": [
+   5,
+   6
+  ],
+  "candidate_holdout_accuracy": 0.744,
+  "champion_holdout_accuracy": 0.748,
+  "gate_passed": true,
+  "new_challenger": 7
+ },
+ {
+  "week": 7,
+  "champion": 6,
+  "challenger": 7,
+  "players": 3000,
+  "canary_players": 286,
+  "champion_live_accuracy": 0.5888,
+  "served_accuracy": 0.5903,
+  "canary_accuracy": 0.6049,
+  "champion_accuracy_on_canary_players": 0.6049,
+  "canary_test": {
+   "champion_right_canary_wrong": 0,
+   "canary_right_champion_wrong": 0,
+   "p_value": 1.0,
+   "rollback": false
+  },
+  "decision": "promoted v7",
+  "drift_alarm": true,
+  "drift_reasons": [
+   "feature shift: deaths_per_hour, level, minutes_played, sessions",
+   "accuracy fell 0.141 below its validation score"
+  ],
+  "max_psi": 1.5835,
+  "trained_on_weeks": [
+   7
+  ],
+  "candidate_holdout_accuracy": 0.7987,
+  "champion_holdout_accuracy": 0.5973,
+  "gate_passed": true,
+  "new_challenger": 8
+ },
+ {
+  "week": 8,
+  "champion": 7,
+  "challenger": 8,
+  "players": 3000,
+  "canary_players": 303,
+  "champion_live_accuracy": 0.6003,
+  "served_accuracy": 0.6217,
+  "canary_accuracy": 0.8119,
+  "champion_accuracy_on_canary_players": 0.5809,
+  "canary_test": {
+   "champion_right_canary_wrong": 21,
+   "canary_right_champion_wrong": 91,
+   "p_value": 1.0,
+   "rollback": false
+  },
+  "decision": "promoted v8",
+  "drift_alarm": true,
+  "drift_reasons": [
+   "feature shift: deaths_per_hour, level, minutes_played, sessions",
+   "accuracy fell 0.144 below its validation score"
+  ],
+  "max_psi": 1.6012,
+  "trained_on_weeks": [
+   8
+  ],
+  "candidate_holdout_accuracy": 0.824,
+  "champion_holdout_accuracy": 0.8253,
+  "gate_passed": true,
+  "new_challenger": 9
+ },
+ {
+  "week": 9,
+  "champion": 8,
+  "challenger": 9,
+  "players": 3000,
+  "canary_players": 272,
+  "champion_live_accuracy": 0.8061,
+  "served_accuracy": 0.8033,
+  "canary_accuracy": 0.7757,
+  "champion_accuracy_on_canary_players": 0.8015,
+  "canary_test": {
+   "champion_right_canary_wrong": 7,
+   "canary_right_champion_wrong": 0,
+   "p_value": 0.00781,
+   "rollback": true
+  },
+  "decision": "rolled back v9, kept v8",
+  "drift_alarm": false,
+  "drift_reasons": [],
+  "max_psi": 0.0136,
+  "trained_on_weeks": [
+   8,
+   9
+  ],
+  "candidate_holdout_accuracy": 0.8147,
+  "champion_holdout_accuracy": 0.8227,
+  "gate_passed": true,
+  "new_challenger": 10
+ },
+ {
+  "week": 10,
+  "champion": 8,
+  "challenger": 10,
+  "players": 3000,
+  "canary_players": 297,
+  "champion_live_accuracy": 0.8176,
+  "served_accuracy": 0.82,
+  "canary_accuracy": 0.8418,
+  "champion_accuracy_on_canary_players": 0.8316,
+  "canary_test": {
+   "champion_right_canary_wrong": 4,
+   "canary_right_champion_wrong": 7,
+   "p_value": 0.88672,
+   "rollback": false
+  },
+  "decision": "promoted v10",
+  "drift_alarm": false,
+  "drift_reasons": [],
+  "max_psi": 0.0107,
+  "trained_on_weeks": [
+   9,
+   10
+  ],
+  "candidate_holdout_accuracy": 0.816,
+  "champion_holdout_accuracy": 0.4087,
+  "gate_passed": true,
+  "new_challenger": 11
+ },
+ {
+  "week": 11,
+  "champion": 10,
+  "challenger": 11,
+  "players": 3000,
+  "canary_players": 290,
+  "champion_live_accuracy": 0.8096,
+  "served_accuracy": 0.8033,
+  "canary_accuracy": 0.7448,
+  "champion_accuracy_on_canary_players": 0.8,
+  "canary_test": {
+   "champion_right_canary_wrong": 35,
+   "canary_right_champion_wrong": 19,
+   "p_value": 0.02011,
+   "rollback": true
+  },
+  "decision": "rolled back v11, kept v10",
+  "drift_alarm": false,
+  "drift_reasons": [],
+  "max_psi": 0.0074,
+  "trained_on_weeks": [
+   10,
+   11
+  ],
+  "candidate_holdout_accuracy": 0.8053,
+  "champion_holdout_accuracy": 0.6133,
+  "gate_passed": true,
+  "new_challenger": 12
+ },
+ {
+  "week": 12,
+  "champion": 10,
+  "challenger": 12,
+  "players": 3000,
+  "canary_players": 296,
+  "champion_live_accuracy": 0.8103,
+  "served_accuracy": 0.8093,
+  "canary_accuracy": 0.8007,
+  "champion_accuracy_on_canary_players": 0.8074,
+  "canary_test": {
+   "champion_right_canary_wrong": 7,
+   "canary_right_champion_wrong": 5,
+   "p_value": 0.38721,
+   "rollback": false
+  },
+  "decision": "promoted v12",
+  "drift_alarm": false,
+  "drift_reasons": [],
+  "max_psi": 0.0067,
+  "trained_on_weeks": [
+   11,
+   12
+  ],
+  "candidate_holdout_accuracy": 0.8107,
+  "champion_holdout_accuracy": 0.8033,
+  "gate_passed": true,
+  "new_challenger": 13
+ }
+]

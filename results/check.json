@@ -1,0 +1,68 @@
+{
+ "simulation_seconds": 33.3,
+ "weeks": 12,
+ "players_per_week": 3000,
+ "promotions": 9,
+ "rollbacks": 2,
+ "mlflow_runs": 25,
+ "model_versions": 13,
+ "checks": [
+  {
+   "check": "unit tests",
+   "passed": true,
+   "detail": "OK"
+  },
+  {
+   "check": "no drift alarm before the patch",
+   "passed": true,
+   "detail": "max PSI before: 0.0179"
+  },
+  {
+   "check": "drift alarm in the patch week",
+   "passed": true,
+   "detail": "feature shift: deaths_per_hour, level, minutes_played, sessions; accuracy fell 0.141 below its validation score"
+  },
+  {
+   "check": "alarm clears after retraining",
+   "passed": true,
+   "detail": "first week without alarm: 9"
+  },
+  {
+   "check": "accuracy falls in the patch week and recovers",
+   "passed": true,
+   "detail": "week 6: 0.7352, week 7: 0.5888, week 12: 0.8103"
+  },
+  {
+   "check": "export bug passes the offline gate",
+   "passed": true,
+   "detail": "v11: holdout 0.816 vs champion 0.4087 on the same broken holdout"
+  },
+  {
+   "check": "its canary is rolled back",
+   "passed": true,
+   "detail": "rolled back v11, kept v10; canary 0.7448 vs champion 0.8, p=0.02011"
+  },
+  {
+   "check": "the broken model never serves as champion",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "MLflow has every run and version",
+   "passed": true,
+   "detail": "25 runs, 13 model versions, 9 promotions, 2 rollbacks"
+  },
+  {
+   "check": "weekly tick: bootstrap, then week 1",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "server splits traffic and matches the registry",
+   "passed": true,
+   "detail": "champion v12, canary v13 got 10.2% of 3000 players, 3000/3000 answers match, 47 ms for the batch"
+  }
+ ],
+ "passed": 11,
+ "total": 11
+}
