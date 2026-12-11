@@ -26,7 +26,7 @@ From the last run of `python tools/check.py` (4 CPU cores, 12 weeks,
 
 | | |
 |---|---|
-| Simulation time | 33.3 s |
+| Simulation time | 33.9 s |
 | Champion accuracy, weeks 1 to 6 | 0.727 to 0.742 |
 | Week 7 (patch) | drift alarm, max PSI 1.58, accuracy 0.589 |
 | Week 8 | canary v8 scores 0.812, promoted |
@@ -35,7 +35,7 @@ From the last run of `python tools/check.py` (4 CPU cores, 12 weeks,
 | Week 11 | v11 canary scores 0.745 vs champion 0.800, rolled back (p = 0.020) |
 | Week 12 | accuracy 0.810 |
 | Totals | 25 MLflow runs, 13 model versions, 9 promotions, 2 rollbacks |
-| Server | 3,000 predictions in one request in 47 ms, canary share 10.2% |
+| Server | 3,000 predictions in one request in 46 ms, canary share 10.2% |
 
 The week-10 case is the point of the canary: the offline gate compares models
 on a holdout made from the same broken export, so it cannot see the bug. Live
