@@ -223,7 +223,8 @@ class Keeper:
         if export_bug:
             frames = [data.week(w, self.seed, minutes_in_seconds=True) for w in weeks]
         current = load("champion")
-        t = train(self.client, frames, f"weeks {weeks[0]}-{weeks[-1]}", current)
+        label = f"week {weeks[0]}" if len(weeks) == 1 else f"weeks {weeks[0]}-{weeks[-1]}"
+        t = train(self.client, frames, label, current)
         record["trained_on_weeks"] = weeks
         record["candidate_holdout_accuracy"] = t["holdout"]["accuracy"]
         if t["champion_on_holdout"]:

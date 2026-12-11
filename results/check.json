@@ -1,5 +1,5 @@
 {
- "simulation_seconds": 33.3,
+ "simulation_seconds": 33.9,
  "weeks": 12,
  "players_per_week": 3000,
  "promotions": 9,
@@ -60,7 +60,7 @@
   {
    "check": "server splits traffic and matches the registry",
    "passed": true,
-   "detail": "champion v12, canary v13 got 10.2% of 3000 players, 3000/3000 answers match, 47 ms for the batch"
+   "detail": "champion v12, canary v13 got 10.2% of 3000 players, 3000/3000 answers match, 46 ms for the batch"
   }
  ],
  "passed": 11,
