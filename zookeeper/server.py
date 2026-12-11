@@ -77,6 +77,7 @@ def make_handler(state):
 
 
 def serve(home, port=8077):
+    """Serve the champion and the canary from the registry in `home` on 127.0.0.1:`port` until stopped."""
     state = State(home)
     httpd = ThreadingHTTPServer(("127.0.0.1", port), make_handler(state))
     print(f"serving on http://127.0.0.1:{port}/ {state.describe()}", flush=True)

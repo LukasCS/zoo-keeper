@@ -6,6 +6,21 @@ ACCURACY_DROP_ALARM = 0.04
 
 
 def psi(reference, current, bins=10):
+    """Population Stability Index of one feature.
+
+    Bins come from the quantiles of the reference values. A feature with
+    fewer than three distinct bin edges (such as a yes/no flag) is compared
+    value by value instead. Shares are clipped at 0.0001 so empty bins do
+    not divide by zero.
+
+    Args:
+        reference: Values the model was trained on.
+        current: Values seen this week.
+        bins: Number of quantile bins.
+
+    Returns:
+        The PSI. 0 means the same distribution; above 0.2 is a large shift.
+    """
     reference = np.asarray(reference, dtype=float)
     current = np.asarray(current, dtype=float)
     edges = np.unique(np.quantile(reference, np.linspace(0, 1, bins + 1)))
@@ -23,6 +38,23 @@ def psi(reference, current, bins=10):
 
 
 def check(reference_df, current_df, features, reference_accuracy, live_accuracy):
+    """Decide whether this week has drifted from the champion's training data.
+
+    The alarm goes off when any feature has a PSI above `PSI_ALARM` (0.2),
+    or when live accuracy is more than `ACCURACY_DROP_ALARM` (0.04) below
+    the champion's validation accuracy.
+
+    Args:
+        reference_df: The champion's training reference sample.
+        current_df: This week's players.
+        features: Column names to compare.
+        reference_accuracy: The champion's accuracy on its own holdout.
+        live_accuracy: The champion's accuracy on this week's players.
+
+    Returns:
+        A dict with `alarm` (bool), `psi` (feature to PSI), `accuracy_drop`
+        (float) and `reasons` (list of sentences, empty when there is no alarm).
+    """
     scores = {f: round(psi(reference_df[f], current_df[f]), 4) for f in features}
     shifted = sorted(f for f, s in scores.items() if s > PSI_ALARM)
     drop = round(reference_accuracy - live_accuracy, 4)

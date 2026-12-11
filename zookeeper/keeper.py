@@ -33,6 +33,14 @@ TRAIN_WEEKS = 2
 
 
 def setup(home):
+    """Point MLflow at the SQLite store in `home` and select the experiment.
+
+    Creates `home`, the `zoo-keeper` experiment (artifacts under
+    `home/artifacts`) and turns MLflow telemetry off.
+
+    Returns:
+        An `MlflowClient` for the same store.
+    """
     os.makedirs(home, exist_ok=True)
     warnings.filterwarnings("ignore", module="mlflow")
     os.environ.setdefault("MLFLOW_DISABLE_TELEMETRY", "true")
@@ -69,16 +77,37 @@ def canary_verdict(y, champion_pred, challenger_pred):
 
 
 def load(alias):
+    """Load the registered model version that has `alias` ("champion" or "challenger")."""
     return mlflow.sklearn.load_model(f"models:/{MODEL}@{alias}")
 
 
 def reference_for(client, version):
+    """The training reference sample (`reference.csv`) logged with a model version's run."""
     run_id = version.run_id
     path = mlflow.artifacts.download_artifacts(run_id=run_id, artifact_path="reference.csv")
     return pd.read_csv(path)
 
 
 def train(client, frames, label, champion=None):
+    """Train a candidate, log it to MLflow and register it if it passes the gate.
+
+    The offline gate scores the candidate and the champion on the same
+    holdout. The candidate passes if its accuracy is at least the
+    champion's minus `GATE_MARGIN` (0.01). The gate cannot see problems
+    that are in the training data itself, because the holdout comes from
+    the same data.
+
+    Args:
+        client: The MLflow client from `setup()`.
+        frames: Weekly data frames to train on.
+        label: Text for the run name and the `trained_on` tag, such as "weeks 5-6".
+        champion: The current champion model, or None for the first model.
+
+    Returns:
+        A dict with `run_id`, `holdout` (candidate scores),
+        `champion_on_holdout`, `gate_passed` and `version` (None when the
+        gate failed).
+    """
     df = pd.concat(frames, ignore_index=True)
     tr, ho = model.split(df)
     m = model.make().fit(tr, tr["returned"])
@@ -111,6 +140,12 @@ def train(client, frames, label, champion=None):
 
 class Keeper:
     def __init__(self, home, seed=2026):
+        """Keep the model in `home` (MLflow store, artifacts and the training store).
+
+        Args:
+            home: Folder for all state. Created if missing.
+            seed: Seed for the synthetic weekly data.
+        """
         self.home = home
         self.seed = seed
         self.client = setup(home)
@@ -125,6 +160,7 @@ class Keeper:
         return pd.read_csv(os.path.join(self.store, f"week-{n:02d}.csv"))
 
     def bootstrap(self):
+        """Train on week 0 and make that version the first champion."""
         df = data.week(0, self.seed)
         self.export(0, df)
         result = train(self.client, [df], "week 0")
@@ -207,6 +243,17 @@ class Keeper:
 
 
 def simulate(home, weeks=12, bug_week=10, seed=2026):
+    """Run the bootstrap and `weeks` weekly cycles in `home`.
+
+    Args:
+        home: Folder for all state. Use a new folder for each simulation.
+        weeks: Number of weeks after week 0.
+        bug_week: The week whose export writes minutes as seconds (0 for none).
+        seed: Seed for the synthetic data.
+
+    Returns:
+        One record per week (week 0 first), as written by `end_of_week()`.
+    """
     k = Keeper(home, seed)
     timeline = [k.bootstrap()]
     for n in range(1, weeks + 1):
